@@ -19,13 +19,12 @@ pipeline {
             steps {
                 echo '=== Stage 1 | Setup: Installing Python dependencies ==='
                 sh '''
-                    pip install --no-cache-dir \
+                    pip install --no-cache-dir --break-system-packages \
                         pandas \
                         scikit-learn
                 '''
             }
         }
-
         // ── Stage 2 : Train ───────────────────────────────────────────────────
         stage('Train') {
             steps {
